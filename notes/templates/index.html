@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Мой Современный Сайт — стильные сайты, которые вдохновляют</title>
+
+<!-- ✅ SEO -->
+<meta name="description" content="Создаём стильные и современные сайты, которые вдохновляют и приносят результат. Команда дизайнеров и разработчиков с опытом более 8 лет." />
+<meta name="keywords" content="создание сайтов, веб-дизайн, разработка сайтов, лендинг, веб-студия, дизайн" />
+<meta name="author" content="Мой Современный Сайт" />
+
+<!-- ✅ Open Graph -->
+<meta property="og:title" content="Мой Современный Сайт" />
+<meta property="og:description" content="Создаём стильные и современные сайты, которые вдохновляют и приносят результат." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://example.com" />
+<meta property="og:image" content="https://picsum.photos/1200/630" />
+
+<!-- ✅ Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Мой Современный Сайт" />
+<meta name="twitter:description" content="Создаём стильные и современные сайты, которые вдохновляют и приносят результат." />
+<meta name="twitter:image" content="https://picsum.photos/1200/630" />
+
+<!-- ✅ Favicon -->
+<link rel="icon" href="https://picsum.photos/64" type="image/png" />
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",sans-serif;scroll-behavior:smooth}
+  body{background:#f4f6f8;color:#333;transition:background .3s,color .3s;overflow-x:hidden}
+  #progress-bar{position:fixed;top:0;left:0;height:4px;background:#0077ff;width:0;z-index:200;transition:width .1s linear}
+
+  header{background:linear-gradient(135deg,#0077ff,#00c3ff);color:#fff;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+  header h1{font-size:1.6em;font-weight:500;letter-spacing:1px}
+  nav a{color:#fff;text-decoration:none;margin:10px 15px;font-weight:500;transition:opacity .3s}
+  nav a:hover{opacity:.7}
+  #theme-toggle{background:none;border:1px solid #fff;color:#fff;padding:6px 12px;border-radius:5px;cursor:pointer;transition:background .3s}
+  #theme-toggle:hover{background:rgba(255,255,255,.2)}
+
+  #menu-toggle{display:none;background:none;border:none;color:white;font-size:1.6em;cursor:pointer}
+  @media(max-width:768px){
+    nav{display:none;flex-direction:column;align-items:center;background:#0077ff;position:absolute;top:70px;left:0;width:100%;padding-bottom:10px}
+    nav.active{display:flex}
+    #menu-toggle{display:block}
+  }
+
+  .hero{position:relative;text-align:center;color:white;height:80vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .hero video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;transform:scale(1.1)}
+  .hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.45);z-index:1}
+  .hero-content{position:relative;z-index:2;text-align:center;padding:0 20px;animation:fadeInUp 1.2s ease forwards}
+  .hero h2{font-size:2.8em;margin-bottom:15px;background:linear-gradient(90deg,#00c3ff,#0077ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{font-size:1.1em;margin-bottom:30px}
+  .hero button{background:#00c3ff;color:white;border:none;padding:12px 30px;border-radius:30px;font-size:1em;cursor:pointer;transition:background .3s}
+  .hero button:hover{background:#008cd6}
+
+  section{padding:60px 20px;max-width:1000px;margin:0 auto;opacity:0;transform:translateY(50px);transition:opacity 1s ease,transform 1s ease}
+  section.show{opacity:1;transform:translateY(0)}
+  h2{font-size:2em;text-align:center;margin-bottom:20px;background:linear-gradient(90deg,#0077ff,#00c3ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .card{background:#fff;border-radius:10px;padding:25px;box-shadow:0 3px 10px rgba(0,0,0,.1);text-align:center;transition:transform .3s,opacity .3s}
+  .card:hover{transform:translateY(-5px)}
+
+  .gallery-container{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+  .gallery-track{display:flex;transition:transform .6s ease}
+  .gallery-item{min-width:100%;position:relative;cursor:pointer}
+  .gallery-item img{width:100%;display:block;border-radius:10px}
+  .gallery-caption{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.5);color:white;padding:15px;font-size:1.1em}
+  .gallery-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);color:white;border:none;font-size:1.5em;padding:10px 15px;cursor:pointer;border-radius:50%;transition:background .3s}
+  .gallery-btn:hover{background:rgba(0,0,0,.7)}
+  .gallery-btn.left{left:10px}
+  .gallery-btn.right{right:10px}
+
+  .stats{display:flex;justify-content:space-around;text-align:center;margin-top:30px;flex-wrap:wrap}
+  .stat{font-size:2em;font-weight:bold;color:#0077ff}
+  .stat-label{font-size:1em;color:#555}
+
+  form{background:white;padding:30px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.1);display:flex;flex-direction:column;gap:15px}
+  form input,form textarea{padding:10px;border-radius:5px;border:1px solid #ccc;font-size:1em}
+  form button{background:#0077ff;color:white;border:none;padding:12px;border-radius:5px;font-size:1em;cursor:pointer;transition:background .3s}
+  form button:hover{background:#005ed6}
+
+  footer{text-align:center;padding:30px;background:#222;color:white;font-size:.9em;margin-top:50px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  footer a{color:#00c3ff;text-decoration:none;margin:0 5px}
+  .socials a{margin:0 10px;font-size:1.3em;color:#00c3ff;transition:opacity .3s}
+  .socials a:hover{opacity:.7}
+
+  .faq-item{margin-bottom:15px;border-radius:8px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.1)}
+  .faq-question{background:#0077ff;color:white;padding:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .faq-question:hover{background:#005ed6}
+  .faq-answer{max-height:0;overflow:hidden;background:white;transition:max-height .4s ease,padding .4s ease;padding:0 15px}
+  .faq-item.active .faq-answer{max-height:200px;padding:15px}
+
+  #privacy{background:#eee;padding:40px;border-radius:10px;margin:40px 0}
+  #privacy h2{margin-bottom:15px}
+
+  body.dark{background:#111;color:#eee}
+  body.dark header{background:linear-gradient(135deg,#222,#444)}
+  body.dark footer{background:#000}
+  body.dark .card,body.dark form,body.dark .faq-answer,body.dark #privacy{background:#1a1a1a;color:#ddd}
+  body.dark nav a{color:#ddd}
+
+  #toTop{position:fixed;bottom:30px;right:30px;padding:10px 15px;border:none;border-radius:50%;background:#0077ff;color:white;font-size:1.3em;cursor:pointer;display:none;z-index:150}
+  #toTop.show{display:block}
+
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<header>
+  <h1>Мой Современный Сайт</h1>
+  <button id="menu-toggle">☰</button>
+  <nav>
+    <a href="#about">О нас</a>
+    <a href="#services">Услуги</a>
+    <a href="#works">Работы</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#stats">Достижения</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <button id="theme-toggle">🌙</button>
+</header>
+
+<div class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="https://assets.mixkit.co/videos/4366/4366-720.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <h2>Добро пожаловать!</h2>
+    <p>Создаём стильные и современные сайты, которые вдохновляют и приносят результат.</p>
+    <button onclick="window.location.href='#contact'">Связаться с нами</button>
+  </div>
+</div>
+
+<section id="about">
+  <h2>О нас</h2>
+  <p>Мы команда дизайнеров и разработчиков, создающих инновационные веб-решения. Более 8 лет мы превращаем идеи в красивые и удобные сайты, помогающие бизнесу расти.</p>
+</section>
+
+<section id="services">
+  <h2>Наши услуги</h2>
+  <div class="features">
+    <div class="card"><h3>Веб-дизайн</h3><p>Создаём уникальные макеты с учётом современных UX/UI-трендов.</p></div>
+    <div class="card"><h3>Разработка</h3><p>Пишем оптимизированный код, обеспечивающий скорость и стабильность.</p></div>
+    <div class="card"><h3>Поддержка</h3><p>Сопровождаем и улучшаем ваш сайт после запуска.</p></div>
+  </div>
+</section>
+
+<section id="works">
+  <h2>Наши работы</h2>
+  <div class="gallery-container">
+    <div class="gallery-track" id="gallery">
+      <div class="gallery-item"><img src="https://picsum.photos/id/1011/1000/500"><div class="gallery-caption">Корпоративный сайт</div></div>
+      <div class="gallery-item"><img src="https://picsum.photos/id/1015/1000/500"><div class="gallery-caption">Интернет-магазин</div></div>
+      <div class="gallery-item"><img src="https://picsum.photos/id/1019/1000/500"><div class="gallery-caption">Лендинг-страница</div></div>
+    </div>
+    <button class="gallery-btn left" onclick="prevSlide()">‹</button>
+    <button class="gallery-btn right" onclick="nextSlide()">›</button>
+  </div>
+</section>
+
+<section id="reviews">
+  <h2>Отзывы клиентов</h2>
+  <div class="features">
+    <div class="card"><p>⭐️⭐️⭐️⭐️⭐️</p><p>«Сайт получился шикарный! Всё удобно и красиво.»</p><p><strong>— Елена</strong></p></div>
+    <div class="card"><p>⭐️⭐️⭐️⭐️⭐️</p><p>«Команда работает быстро и с душой. Спасибо!»</p><p><strong>— Алексей</strong></p></div>
+  </div>
+</section>
+
+<section id="stats">
+  <h2>Наши достижения</h2>
+  <div class="stats">
+    <div><div class="stat" data-target="60">0</div><div class="stat-label">Проектов</div></div>
+    <div><div class="stat" data-target="8">0</div><div class="stat-label">Лет опыта</div></div>
+    <div><div class="stat" data-target="98">0</div><div class="stat-label">Довольных клиентов</div></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Частые вопросы</h2>
+  <div class="faq-item"><div class="faq-question">Сколько занимает создание сайта? <span>+</span></div><div class="faq-answer"><p>В среднем 2–4 недели, в зависимости от сложности и контента.</p></div></div>
+  <div class="faq-item"><div class="faq-question">Работаете ли вы с корпоративными клиентами? <span>+</span></div><div class="faq-answer"><p>Да, мы сотрудничаем с крупными компаниями и стартапами.</p></div></div>
+</section>
+
+<section id="contact">
+  <h2>Связаться с нами</h2>
+  <form>
+    <input type="text" placeholder="Ваше имя" required>
+    <input type="email" placeholder="Email" required>
+    <textarea placeholder="Сообщение" rows="5" required></textarea>
+    <button type="submit">Отправить</button>
+  </form>
+</section>
+
+<section id="privacy">
+  <h2>Политика конфиденциальности</h2>
+  <p>Мы гарантируем безопасность ваших данных и не передаём их третьим лицам. Все данные, которые вы оставляете на сайте, защищены современными методами шифрования.</p>
+</section>
+
+<footer>
+  <div>© 2025 Мой Современный Сайт | <a href="#privacy">Политика конфиденциальности</a></div>
+  <div class="socials">
+    <a href="https://t.me/pvhxvvx" target="_blank">📱 Telegram</a>
+    <a href="https://vk.com/pvhxvvx" target="_blank">💬 VK</a>
+    <a href="https://discord.gg/pvhxvvx" target="_blank">🎮 Discord</a>
+  </div>
+</footer>
+
+<button id="toTop">↑</button>
+
+<script>
+  const themeBtn=document.getElementById('theme-toggle');
+  if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark');
+  themeBtn.onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light');};
+
+  const progressBar=document.getElementById('progress-bar');
+  window.addEventListener('scroll',()=>{const scroll=document.documentElement.scrollTop;const height=document.documentElement.scrollHeight-window.innerHeight;progressBar.style.width=(scroll/height*100)+'%';});
+
+  const sections=document.querySelectorAll('section,.card');
+  const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('show');});},{threshold:0.15});
+  sections.forEach(s=>observer.observe(s));
+
+  const stats=document.querySelectorAll('.stat');
+  const statObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;const target=+el.dataset.target;let count=0;const step=Math.ceil(target/100);const i=setInterval(()=>{count+=step;if(count>=target){el.textContent=target;clearInterval(i)}else el.textContent=count;},20);statObserver.unobserve(el);}});},{threshold:0.5});
+  stats.forEach(s=>statObserver.observe(s));
+
+  document.querySelectorAll('.faq-question').forEach(q=>q.onclick=()=>q.parentElement.classList.toggle('active'));
+
+  let index=0;const track=document.getElementById('gallery');
+  function updateGallery(){track.style.transform=`translateX(-${index*100}%)`}
+  function nextSlide(){index=(index+1)%track.children.length;updateGallery()}
+  function prevSlide(){index=(index-1+track.children.length)%track.children.length;updateGallery()}
+  setInterval(nextSlide,5000);
+
+  const toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',()=>toTop.classList.toggle('show',window.scrollY>500));
+  toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+  document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();alert('Спасибо! Мы свяжемся с вами в ближайшее время.');e.target.reset();});
+
+  const menuBtn=document.getElementById('menu-toggle');
+  const nav=document.querySelector('nav');
+  menuBtn.onclick=()=>nav.classList.toggle('active');
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
